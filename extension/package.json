@@ -1,0 +1,23 @@
+{
+  "name": "phishing-detector-extension",
+  "version": "1.0.1",
+  "description": "Production-quality MVP Chrome/Edge extension for detecting phishing emails",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "node build.js",
+    "build:vite": "vite build",
+    "build:bundle": "node scripts/bundle-content.cjs",
+    "validate": "node scripts/validate-build.cjs",
+    "package": "npm run build && node scripts/create-package.cjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8",
+    "vite-plugin-static-copy": "^1.0.3"
+  },
+  "dependencies": {}
+}

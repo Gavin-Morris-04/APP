@@ -1,0 +1,54 @@
+name: Build and Package Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: extension/package.json
+      
+      - name: Install dependencies
+        run: |
+          cd extension
+          npm ci
+      
+      - name: Build extension
+        run: |
+          cd extension
+          npm run build
+      
+      - name: Validate build
+        run: |
+          cd extension
+          npm run validate
+      
+      - name: Create package
+        run: |
+          cd extension
+          npm run package
+      
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: extension-package-${{ matrix.os }}
+          path: |
+            extension/*.zip
+            extension/package/
+          retention-days: 30
